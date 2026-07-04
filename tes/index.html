@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Saya</title>
+    <!-- Menghubungkan file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========== NAVIGASI ========== -->
+    <!-- Navigasi adalah menu di bagian atas halaman -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo/nama di kiri -->
+            <a href="#" class="nav-logo">yogiPortfolio</a>
+
+            <!-- Tombol hamburger untuk tampilan mobile -->
+            <button class="nav-toggle" id="navToggle">
+                <span class="hamburger"></span>
+            </button>
+
+            <!-- Menu navigasi -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Beranda</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#skills" class="nav-link">Keahlian</a></li>
+                <li><a href="#projects" class="nav-link">Proyek</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== BAGIAN HERO (BERANDA) ========== -->
+    <!-- Hero adalah bagian besar di atas halaman yang menarik perhatian -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">Halo, saya</p>
+            <h1 class="hero-title">komang yogi pranata</h1>
+            <p class="hero-subtitle">
+                <!-- span dengan class "typing" akan diisi teks oleh JavaScript -->
+                <span class="typing" id="typing"></span>
+                <span class="cursor">|</span>
+            </p>
+            <p class="hero-desc">
+                Saya adalah seorang web developer yang passionate dalam membuat 
+                website yang menarik dan fungsional.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+                <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+            </div>
+        </div>
+        <!-- Dekorasi lingkaran di background -->
+        <div class="hero-circle"></div>
+    </section>
+
+    <!-- ========== BAGIAN TENTANG SAYA ========== -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-content">
+                <!-- Kolom kiri: Foto profil -->
+                <div class="about-image">
+                    <img src="src/foto saya.png" style="height: 500px;">
+                </div>
+                <!-- Kolom kanan: Teks tentang diri -->
+                <div class="about-text">
+                    <!-- <h3>Siapa saya?</h3>
+                    <p>
+                        Saya adalah seorang developer yang senang belajar teknologi baru. 
+                        Saya mulai belajar pemrograman karena tertarik dengan cara kerja website.
+                    </p>
+                    <p>
+                        Setiap hari saya berusaha meningkatkan kemampuan saya dalam 
+                        HTML, CSS, dan JavaScript untuk membuat website yang lebih baik.
+                    </p> -->
+                    <!-- Informasi tambahan dalam grid -->
+                    <div class="about-info">
+                        <div class="info-item">
+                            <span class="info-header">Biodata singkat</span>
+                            <span class="info-label">Nama : <span class="info-value">komang yogi pranata</span></span>
+                            <span class="info-label">Usia : <span class="info-value">20 Tahun</span></span>
+                             <span class="info-label">Domisili : <span class="info-value">Mataram,indonesia</span></span>
+                              <span class="info-label">Status : <span class="info-value">Mahasiswa S1 ILKOM</span></span>
+                            
+                        </div>
+                        <div class="info-item">
+                            <span class="info-header">Deskripsi Diri</span>
+                            <span class="info-value">Saya mahasiswa Ilmu Komputer yang memiliki minat di bidang pemrograman dan terus mengembangkan kemampuan untuk menjadi programmer yang kompeten.
+</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-header">Riwayat Pendidikan</span>
+                            <span class="info-label" style="margin-bottom: -2px;">Universitas Bumigora</span>
+                            <span class="info-value">S1 Teknik Komputer</span>
+                            <div style="height: 10px;"></div>
+                            <span class="info-label" style="margin-bottom: -2px;">SMKN 1 PLAMPANG</span>
+                            <span class="info-value">Teknik Kendaraan Ringan Otomotif</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-header">Tujuan Karier</span>
+                            <span class="info-value">Menjadi programmer yang profesional, terus mengembangkan kemampuan di bidang pemrograman, dan berkontribusi dalam menciptakan solusi teknologi yang inovatif.
+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BAGIAN KEAHLIAN ========== -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Keahlian Saya</h2>
+            <p class="section-desc">Berikut adalah teknologi yang saya kuasai</p>
+
+            <div class="skills-grid">
+                <!-- Setiap skill-card adalah satu kartu keahlian -->
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML</h3>
+                    <!-- Bar progress untuk menunjukkan tingkat keahlian -->
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="90"></div>
+                    </div>
+                    <span class="skill-percent">90%</span>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="85"></div>
+                    </div>
+                    <span class="skill-percent">85%</span>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="75"></div>
+                    </div>
+                    <span class="skill-percent">75%</span>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📱</div>
+                    <h3>Responsive Design</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="80"></div>
+                    </div>
+                    <span class="skill-percent">80%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BAGIAN PROYEK ========== -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Proyek Saya</h2>
+            <p class="section-desc">Beberapa proyek yang pernah saya buat</p>
+
+            <div class="projects-grid">
+                <!-- Kartu proyek 1 -->
+                <div class="project-card">
+                    <div class="project-placeholder">
+                     <img src="src/Marketplace.jpg" class="project-img">
+                    </div>
+                   <!-- <img src="src/foto3.jpg" class="project-placeholder"> -->
+                        <!-- <div class="project-placeholder">Proyek 1</div> -->
+                        <!-- Overlay yang muncul saat hover -->
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">Lihat Detail</a>
+                        
+                    </div>
+                    <div class="project-info">
+                        <h3>Website E-Commerce</h3>
+                        <p>Website toko online dengan fitur keranjang belanja</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu proyek 2 -->
+                <div class="project-card">
+                    
+                        <div class="project-placeholder">
+                            <img src="src/foto5.jpg" class="project-img">
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">Lihat Detail</a>
+                        
+                    </div>
+                    <div class="project-info">
+                        <h3>Aplikasi Cuaca</h3>
+                        <p>Aplikasi yang menampilkan informasi cuaca real-time</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu proyek 3 -->
+                <div class="project-card">
+                    
+                        <div class="project-placeholder">
+                              <img src="src/Portfolio.jpg" class="project-img">  
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">Lihat Detail</a>
+                        
+                    </div>
+                    <div class="project-info">
+                        <h3>Portfolio Pribadi</h3>
+                        <p>Website portfolio ini yang sedang Anda lihat</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BAGIAN KONTAK ========== -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <p class="section-desc">Punya pertanyaan atau ingin bekerja sama?</p>
+
+            <div class="contact-content">
+               
+                <!-- Form kontak di kanan -->
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nama</label>
+                        <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tulis pesan Anda..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 komang yogi pranata. Dibuat dengan menggunakan HTML, CSS, dan JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- Tombol untuk kembali ke atas -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <!-- Menghubungkan file JavaScript eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>

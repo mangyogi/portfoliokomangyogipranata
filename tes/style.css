@@ -1,0 +1,1456 @@
+/* ============================================================
+   FILE: style.css
+   DESKRIPSI: File CSS untuk styling portfolio website
+
+   CSS (Cascading Style Sheets) adalah bahasa yang digunakan
+   untuk mengatur tampilan dan layout halaman web.
+   File ini berisi SEMUA styling untuk portfolio kita.
+   ============================================================ */
+
+/* ========== CSS RESET & BASE STYLES ========== */
+
+/* 
+   CSS Reset: Mengatur ulang default styling browser
+   Setiap browser punya styling default yang berbeda-beda.
+   Reset ini membuat tampilan konsisten di semua browser.
+*/
+*,
+*::before,
+*::after {
+    /* 
+       box-sizing: border-box
+       Memastikan padding dan border tidak menambah ukuran elemen.
+       Contoh: elemen width 300px + padding 20px = tetap 300px total
+       (bukan 340px seperti default browser)
+    */
+    box-sizing: border-box;
+    margin: 0;          /* Hapus margin default */
+    padding: 0;         /* Hapus padding default */
+}
+
+/* 
+   :root adalah selector untuk elemen <html>
+   Di sini kita mendefinisikan CSS Variables (Custom Properties).
+   Variable CSS seperti variabel di programming - bisa digunakan berulang kali.
+   Keuntungan: ubah di satu tempat, berubah di semua tempat yang menggunakannya.
+*/
+:root {
+    /* Warna utama - palet warna website */
+    --primary-color: #6366f1;       /* Ungu/Indigo - warna utama */
+    --primary-dark: #4f46e5;        /* Versi lebih gelap untuk hover */
+    --secondary-color: #ec4899;     /* Pink - warna sekunder */
+    --accent-color: #06b6d4;        /* Cyan - warna aksen */
+
+    /* Warna teks */
+    --text-dark: #1e293b;           /* Teks gelap (heading) */
+    --text-light: #64748b;          /* Teks terang (deskripsi) */
+    --text-white: #ffffff;          /* Teks putih */
+
+    /* Warna background */
+    --bg-white: #ffffff;            /* Background putih */
+    --bg-light: #f8fafc;            /* Background abu-abu sangat terang */
+    --bg-dark: #0f172a;             /* Background gelap */
+
+    /* Warna lain */
+    --border-color: #e2e8f0;        /* Warna border/garis */
+    --shadow-color: rgba(0, 0, 0, 0.1);  /* Warna bayangan */
+
+    /* Ukuran font */
+    --font-small: 0.875rem;         /* 14px */
+    --font-normal: 1rem;            /* 16px - ukuran default browser */
+    --font-medium: 1.125rem;        /* 18px */
+    --font-large: 1.5rem;           /* 24px */
+    --font-xl: 2rem;                /* 32px */
+    --font-2xl: 3rem;               /* 48px */
+    --font-3xl: 4rem;               /* 64px */
+
+    /* Spacing (jarak) */
+    --space-xs: 0.5rem;             /* 8px */
+    --space-sm: 1rem;               /* 16px */
+    --space-md: 2rem;               /* 32px */
+    --space-lg: 4rem;               /* 64px */
+    --space-xl: 6rem;               /* 96px */
+
+    /* Border radius (kelengkungan sudut) */
+    --radius-sm: 0.375rem;          /* 6px */
+    --radius-md: 0.5rem;            /* 8px */
+    --radius-lg: 0.75rem;           /* 12px */
+    --radius-xl: 1rem;              /* 16px */
+    --radius-full: 9999px;          /* Lingkaran penuh */
+
+    /* Transisi (animasi perubahan) */
+    --transition-fast: 0.2s ease;    /* Transisi cepat */
+    --transition-normal: 0.3s ease;  /* Transisi normal */
+    --transition-slow: 0.5s ease;  /* Transisi lambat */
+}
+
+/* 
+   html: Mengatur ukuran font dasar
+   1rem = 16px (default browser)
+   scroll-behavior: smooth membuat scroll halus saat klik link anchor
+*/
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;        /* Scroll halus ke section */
+}
+
+/* 
+   body: Styling dasar untuk seluruh halaman
+   font-family: jenis huruf yang digunakan
+   line-height: jarak antar baris teks (1.6 = 60% lebih tinggi dari font size)
+   color: warna teks default
+   background-color: warna background default
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+    overflow-x: hidden;             /* Sembunyikan scroll horizontal */
+}
+
+/* 
+   a: Styling untuk semua link
+   text-decoration: none menghilangkan garis bawah default link
+   color: inherit mengambil warna dari parent elemen
+*/
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 
+   ul: Styling untuk daftar tak berurut
+   list-style: none menghilangkan bullet point default
+*/
+ul {
+    list-style: none;
+}
+
+/* 
+   img: Styling untuk gambar
+   max-width: 100% memastikan gambar tidak melebihi container
+   display: block menghilangkan space bawah gambar
+*/
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* 
+   button: Styling dasar untuk tombol
+   cursor: pointer mengubah kursor menjadi tangan saat hover
+   font-family: inherit mengambil font dari parent (body)
+*/
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    outline: none;
+}
+
+/* 
+   input & textarea: Styling untuk form input
+   font-family: inherit agar menggunakan font yang sama
+*/
+input,
+textarea {
+    font-family: inherit;
+    outline: none;
+}
+
+/* ========== UTILITY CLASSES ========== */
+/* Class yang bisa dipakai berulang kali di berbagai elemen */
+
+/* 
+   .container: Membungkus konten dengan lebar maksimal
+   max-width: 1200px = konten tidak akan lebih lebar dari 1200px
+   margin: 0 auto = center konten secara horizontal
+   padding: 0 20px = jarak kiri kanan 20px
+*/
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-sm);
+}
+
+/* 
+   .section-title: Styling untuk judul setiap section
+   text-align: center = teks di tengah
+   margin-bottom = jarak bawah
+   position: relative = untuk pseudo-element dekorasi
+*/
+.section-title {
+    font-size: var(--font-2xl);
+    text-align: center;
+    margin-bottom: var(--space-xs);
+    color: var(--text-dark);
+    position: relative;
+}
+
+/* 
+   Pseudo-element ::after untuk dekorasi garis bawah judul
+   content: '' wajib ada meskipun kosong
+   position: absolute = posisi relatif terhadap .section-title
+   left: 50% + transform: translateX(-50%) = center horizontal
+*/
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--radius-full);
+}
+
+/* 
+   .section-desc: Deskripsi di bawah judul section
+   text-align: center = teks di tengah
+   color: var(--text-light) = warna abu-abu
+*/
+.section-desc {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-medium);
+}
+
+/* ========== BUTTON STYLES ========== */
+
+/* 
+   .btn: Styling dasar untuk semua tombol
+   display: inline-block = tombol bisa memiliki padding & margin
+   padding: jarak dalam tombol (atas-bawah 12px, kiri-kanan 32px)
+   border-radius: sudut melengkung
+   font-weight: 600 = tebal sedang (semi-bold)
+   transition: animasi perubahan property
+   letter-spacing: jarak antar huruf
+*/
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: var(--font-normal);
+    transition: all var(--transition-normal);
+    letter-spacing: 0.5px;
+}
+
+/* 
+   .btn-primary: Tombol utama (warna ungu)
+   background: linear-gradient = gradasi warna dari kiri ke kanan
+   color: putih
+   box-shadow: bayangan tombol
+*/
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--text-white);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+/* 
+   :hover = saat kursor di atas elemen
+   transform: translateY(-2px) = naik sedikit ke atas
+   box-shadow lebih besar = bayangan lebih terlihat
+*/
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+/* 
+   .btn-secondary: Tombol sekunder (border saja)
+   border: 2px solid = garis tepi 2px
+   background: transparent = transparan
+*/
+.btn-secondary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: var(--text-white);
+    transform: translateY(-2px);
+}
+
+/* ========== NAVIGATION ========== */
+
+/* 
+   .navbar: Bar navigasi di atas
+   position: fixed = tetap di posisi saat scroll
+   top: 0 = di paling atas
+   width: 100% = selebar halaman
+   z-index: 1000 = di atas elemen lain
+   backdrop-filter: blur = efek kaca buram (glassmorphism)
+*/
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px var(--shadow-color);
+    z-index: 1000;
+    transition: all var(--transition-normal);
+}
+
+/* 
+   .nav-container: Container di dalam navbar
+   display: flex = layout flexbox (sejajar horizontal)
+   justify-content: space-between = elemen di kiri dan kanan
+   align-items: center = vertikal center
+   height: tinggi navbar
+*/
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+/* 
+   .nav-logo: Logo/nama di navbar
+   font-size: 1.5rem = 24px
+   font-weight: 700 = bold
+   background: linear-gradient + background-clip: text = teks gradasi
+   -webkit-text-fill-color: transparent = isi teks transparan (lihat gradasi)
+*/
+.nav-logo {
+    font-size: var(--font-large);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 
+   .nav-menu: Daftar menu navigasi
+   display: flex = sejajar horizontal
+   gap: 2rem = jarak antar item 32px
+*/
+.nav-menu {
+    display: flex;
+    gap: var(--space-md);
+}
+
+/* 
+   .nav-link: Setiap link di menu
+   font-weight: 500 = medium
+   transition: animasi warna
+   position: relative = untuk garis bawah animasi
+*/
+.nav-link {
+    font-weight: 500;
+    color: var(--text-dark);
+    transition: color var(--transition-fast);
+    position: relative;
+    padding: 5px 0;
+}
+
+/* 
+   Efek garis bawah saat hover
+   width: 0 = awalnya tidak terlihat
+   transition: width = animasi lebar
+*/
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width var(--transition-normal);
+}
+
+/* Saat hover atau aktif: garis bawah penuh */
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+/* 
+   .nav-toggle: Tombol hamburger (hanya tampil di mobile)
+   display: none = sembunyikan di desktop
+*/
+.nav-toggle {
+    display: none;
+    background: none;
+    padding: 10px;
+}
+
+/* 
+   .hamburger: Garis-garis hamburger
+   Pseudo-element ::before dan ::after membuat 3 garis
+*/
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--text-dark);
+    border-radius: 3px;
+    transition: all var(--transition-normal);
+}
+
+.hamburger {
+    position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger::before {
+    top: -8px;      /* Garis atas */
+}
+
+.hamburger::after {
+    top: 8px;       /* Garis bawah */
+}
+
+/* ========== HERO SECTION ========== */
+
+/* 
+   .hero: Bagian hero/beranda
+   min-height: 100vh = minimal setinggi layar penuh
+   display: flex = untuk center konten
+   align-items: center = vertikal center
+   position: relative = untuk dekorasi background
+   padding-top: 70px = ruang untuk navbar fixed
+   overflow: hidden = sembunyikan elemen yang keluar
+*/
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 70px;
+    background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+    overflow: hidden;
+}
+
+/* 
+   .hero-content: Konten di tengah hero
+   text-align: center = semua teks di tengah
+   z-index: 1 = di atas dekorasi background
+*/
+.hero-content {
+    text-align: center;
+    z-index: 1;
+    padding: var(--space-md);
+}
+
+/* 
+   .hero-greeting: Teks "Halo, saya"
+   font-size: 1.25rem = 20px
+   color: abu-abu
+   margin-bottom: jarak bawah
+*/
+.hero-greeting {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    margin-bottom: var(--space-xs);
+    animation: fadeInUp 0.8s ease;      /* Animasi masuk */
+}
+
+/* 
+   .hero-title: Nama besar di hero
+   font-size: 4rem = 64px
+   font-weight: 700 = bold
+   background-clip: text = efek gradasi pada teks
+   margin-bottom: jarak bawah
+   animation-delay: animasi muncul lebih lambat
+*/
+.hero-title {
+    font-size: var(--font-3xl);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-xs);
+    animation: fadeInUp 0.8s ease 0.2s both;    /* both = pertahankan style akhir */
+}
+
+/* 
+   .hero-subtitle: Subtitle dengan efek typing
+   font-size: 1.5rem = 24px
+   color: abu-abu
+   min-height: memastikan ruang tetap ada meski teks kosong
+*/
+.hero-subtitle {
+    font-size: var(--font-large);
+    color: var(--text-light);
+    margin-bottom: var(--space-sm);
+    min-height: 40px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+/* 
+   .typing: Teks yang akan diketik oleh JavaScript
+   color: ungu
+   font-weight: 600 = semi-bold
+*/
+.typing {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 
+   .cursor: Kursor berkedip di akhir teks typing
+   animation: blink = animasi berkedip
+*/
+.cursor {
+    color: var(--primary-color);
+    animation: blink 1s infinite;
+}
+
+/* 
+   .hero-desc: Deskripsi singkat
+   font-size: 1.125rem = 18px
+   max-width: 600px = tidak lebih lebar dari 600px
+   margin: 0 auto = center horizontal
+   color: abu-abu
+*/
+.hero-desc {
+    font-size: var(--font-medium);
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto var(--space-md);
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+/* 
+   .hero-buttons: Container tombol
+   display: flex = sejajar
+   gap: 1rem = jarak antar tombol
+   justify-content: center = center horizontal
+   flex-wrap: wrap = turun ke bawah jika tidak muat
+   animation: fadeInUp 0.8s ease 0.8s both;
+*/
+.hero-buttons {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+/* 
+   .hero-circle: Dekorasi lingkaran di background
+   position: absolute = posisi bebas
+   border-radius: 50% = lingkaran sempurna
+   opacity: 0.1 = sangat transparan
+   animation: float = animasi melayang
+*/
+.hero-circle {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    opacity: 0.1;
+    top: -100px;
+    right: -100px;
+    animation: float 6s ease-in-out infinite;
+}
+
+/* ========== ABOUT SECTION ========== */
+
+/* 
+   .about: Bagian tentang saya
+   padding: 96px atas-bawah, background putih
+*/
+.about {
+    padding: var(--space-xl) 0;
+    background: var(--bg-white);
+}
+
+/* 
+   .about-content: Layout 2 kolom
+   display: grid = layout grid
+   grid-template-columns: 1fr 1fr = 2 kolom sama lebar
+   gap: 4rem = jarak antar kolom
+   align-items: center = vertikal center
+   margin-top: jarak dari judul
+*/
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-lg);
+    align-items: center;
+    margin-top: var(--space-lg);
+}
+
+/* 
+   .image-placeholder: Tempat foto profil
+   aspect-ratio: 1 / 1 = perbandingan 1:1 (kotak)
+   background: gradasi
+   display: flex = untuk center teks
+   border-radius: 20px
+   box-shadow: bayangan
+*/
+.image-placeholder {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+    color: var(--text-white);
+    font-size: var(--font-xl);
+    font-weight: 600;
+}
+
+/* 
+   .about-text h3: Judul di bagian teks
+   font-size: 1.75rem = 28px
+   margin-bottom: jarak bawah
+   color: gelap
+*/
+.about-text h3 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-sm);
+    color: var(--text-dark);
+}
+
+/* 
+   .about-text p: Paragraf di bagian tentang
+   color: abu-abu
+   margin-bottom: jarak antar paragraf
+*/
+.about-text p {
+    color: var(--text-light);
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-normal);
+}
+
+/* 
+   .about-info: Grid info tambahan
+   display: grid = layout grid
+   grid-template-columns: 1fr 1fr = 2 kolom
+   gap: 1rem = jarak antar item
+   margin-top: jarak dari teks di atas
+*/
+.about-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+/* 
+   .info-item: Setiap item info
+   padding: 12px 16px
+   background: abu-abu sangat terang
+   border-radius: 8px
+*/
+.info-item {
+    padding: 12px 16px;
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+}
+
+/* 
+   .info-label: Label seperti "Nama:", "Email:"
+   font-weight: 600 = semi-bold
+   color: gelap
+   display: block = tampil di baris sendiri
+*/
+ .info-header{
+    font-weight: 700;
+    color: var(--text-dark);
+    display: block;
+    font-size: var(--font-medium);
+    margin-bottom : 4px;
+}
+.info-label {
+    font-weight: 600;
+    color: var(--text-dark);
+    display: block;
+    font-size: var(--font-small);
+    margin-bottom: 4px;
+}
+
+/* 
+   .info-value: Nilai seperti "Nama Anda"
+   color: abu-abu
+   font-size: 0.9rem
+*/
+.info-value {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* ========== SKILLS SECTION ========== */
+
+/* 
+   .skills: Bagian keahlian
+   padding: 96px atas-bawah
+   background: abu-abu sangat terang
+*/
+.skills {
+    padding: var(--space-xl) 0;
+    background: var(--bg-light);
+}
+
+/* 
+   .skills-grid: Grid untuk kartu keahlian
+   display: grid = layout grid
+   grid-template-columns: repeat(4, 1fr) = 4 kolom sama lebar
+   gap: 2rem = jarak antar kartu
+   margin-top: jarak dari judul
+*/
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+/* 
+   .skill-card: Setiap kartu keahlian
+   background: putih
+   padding: 2rem = jarak dalam
+   border-radius: 16px
+   text-align: center = teks di tengah
+   box-shadow: bayangan halus
+   transition: animasi saat hover
+*/
+.skill-card {
+    background: var(--bg-white);
+    padding: var(--space-md);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: all var(--transition-normal);
+}
+
+/* 
+   Saat hover: naik sedikit dan bayangan lebih besar
+*/
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 
+   .skill-icon: Emoji/icon di atas kartu
+   font-size: 3rem = 48px
+   margin-bottom: jarak bawah
+*/
+.skill-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-sm);
+}
+
+/* 
+   .skill-card h3: Judul keahlian
+   font-size: 1.25rem
+   margin-bottom: jarak bawah
+   color: gelap
+*/
+.skill-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-sm);
+    color: var(--text-dark);
+}
+
+/* 
+   .progress-bar: Container bar progress
+   width: 100% = selebar kartu
+   height: 8px = tinggi bar
+   background: abu-abu terang
+   border-radius: 4px
+   overflow: hidden = sembunyikan yang keluar
+   margin-bottom: jarak bawah
+*/
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: var(--space-xs);
+}
+
+/* 
+   .progress-fill: Bagian berwarna dari bar progress
+   height: 100% = tinggi penuh container
+   background: gradasi ungu-pink
+   border-radius: 4px
+   width: 0 = awalnya 0 (akan diisi JS)
+   transition: animasi lebar
+*/
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--radius-sm);
+    width: 0;
+    transition: width 1.5s ease;
+}
+
+/* 
+   .skill-percent: Persentase di bawah bar
+   font-weight: 600 = semi-bold
+   color: ungu
+*/
+.skill-percent {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: var(--font-normal);
+}
+
+/* ========== PROJECTS SECTION ========== */
+
+/* 
+   .projects: Bagian proyek
+   padding: 96px atas-bawah
+   background: putih
+*/
+.projects {
+    padding: var(--space-xl) 0;
+    background: var(--bg-white);
+}
+
+/* 
+   .projects-grid: Grid untuk kartu proyek
+   grid-template-columns: repeat(3, 1fr) = 3 kolom
+   gap: 2rem
+*/
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+/* 
+   .project-card: Kartu proyek
+   background: putih
+   border-radius: 16px
+   overflow: hidden = sembunyikan yang keluar (untuk gambar)
+   box-shadow: bayangan
+   transition: animasi hover
+*/
+.project-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: all var(--transition-normal);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 
+   .project-image: Container gambar proyek
+   position: relative = untuk overlay
+   height: 200px = tinggi gambar
+   overflow: hidden
+*/
+.project-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+.project-img {
+  width: 100%;             /* Or any width value like 400px */
+  height: auto;            /* Lets the height be calculated automatically */
+  aspect-ratio: 16 / 9;    /* Enforces the widescreen proportion */
+  object-fit: cover;       /* Crops the image center instead of squishing it */
+}
+
+/* 
+   .project-placeholder: Placeholder gambar
+   width & height: 100% = penuh container
+   background: gradasi
+   display: flex = center teks
+   color: putih
+   font-size: 1.5rem
+   font-weight: 600
+*/
+.project-placeholder {
+    width: 100%;
+    /* height: 100%; */
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+    font-size: var(--font-large);
+    font-weight: 600;
+    transition: transform var(--transition-slow);
+}
+
+/* 
+   Saat hover kartu: gambar membesar sedikit
+*/
+.project-card:hover .project-placeholder {
+    transform: scale(1.1);
+}
+
+/* 
+   .project-overlay: Lapisan yang muncul saat hover
+   position: absolute = menutupi gambar
+   inset: 0 = top, right, bottom, left = 0 (penuh)
+   background: hitam transparan
+   display: flex = center konten
+   opacity: 0 = awalnya tidak terlihat
+   transition: animasi opacity
+*/
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+/* Saat hover kartu: overlay terlihat */
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* 
+   .project-link: Tombol di overlay
+   padding: 10px 24px
+   background: putih
+   color: gelap
+   border-radius: 25px
+   font-weight: 600
+   transform: translateY(20px) = awalnya turun sedikit
+   transition: animasi
+*/
+.project-link {
+    padding: 10px 24px;
+    background: var(--text-white);
+    color: var(--text-dark);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    transform: translateY(20px);
+    transition: all var(--transition-normal);
+}
+
+/* Saat hover kartu: tombol naik ke posisi normal */
+.project-card:hover .project-link {
+    transform: translateY(0);
+}
+
+.project-link:hover {
+    background: var(--primary-color);
+    color: var(--text-white);
+}
+
+/* 
+   .project-info: Info di bawah gambar
+   padding: 1.5rem
+*/
+.project-info {
+    padding: var(--space-md);
+}
+
+.project-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.project-info p {
+    color: var(--text-light);
+    font-size: var(--font-small);
+    margin-bottom: var(--space-sm);
+}
+
+/* 
+   .project-tags: Container tag teknologi
+   display: flex = sejajar
+   gap: 8px = jarak antar tag
+   flex-wrap: wrap = turun jika tidak muat
+*/
+.project-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* 
+   .tag: Setiap tag teknologi
+   padding: 4px 12px
+   background: ungu sangat terang
+   color: ungu
+   border-radius: 20px
+   font-size: 0.75rem = 12px
+   font-weight: 500
+*/
+.tag {
+    padding: 4px 12px;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary-color);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* ========== CONTACT SECTION ========== */
+
+/* 
+   .contact: Bagian kontak
+   padding: 96px atas-bawah
+   background: abu-abu sangat terang
+*/
+.contact {
+    padding: var(--space-xl) 0;
+    background: var(--bg-light);
+}
+
+/* 
+   .contact-content: Layout 2 kolom (info kiri, form kanan)
+   display: grid
+   grid-template-columns: 1fr 1.5fr = kolom kanan lebih lebar
+   gap: 4rem
+   margin-top: jarak dari judul
+*/
+.contact-content {
+    /* display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg); */
+    display: flex;
+    justify-content: center;
+}
+
+/* 
+   .contact-info: Info kontak di kiri
+   display: flex = sejajar vertikal
+   flex-direction: column = tumpuk vertikal
+   gap: 1.5rem = jarak antar item
+*/
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+/* 
+   .contact-item: Setiap item kontak
+   display: flex = sejajar horizontal
+   align-items: center = vertikal center
+   gap: 1rem = jarak icon dan teks
+   padding: 1.5rem
+   background: putih
+   border-radius: 12px
+   box-shadow: bayangan
+   transition: animasi
+*/
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: all var(--transition-normal);
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* 
+   .contact-icon: Emoji/icon kontak
+   font-size: 2rem = 32px
+   width: 60px = lebar tetap
+   height: 60px = tinggi tetap
+   background: gradasi ungu
+   border-radius: 50% = lingkaran
+   display: flex = center emoji
+   flex-shrink: 0 = tidak mengecil
+*/
+.contact-icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-item h4 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.contact-item p {
+    color: var(--text-light);
+    font-size: var(--font-normal);
+}
+
+/* 
+   .contact-form: Form kontak di kanan
+   background: putih
+   padding: 2rem
+   border-radius: 16px
+   box-shadow: bayangan
+*/
+.contact-form {
+    background: var(--bg-white);
+    padding: var(--space-md);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 4px 20px var(--shadow-color);
+    width: 70%;
+     
+}
+
+/* 
+   .form-group: Setiap grup input
+   margin-bottom: 1.5rem = jarak antar grup
+*/
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+/* 
+   label: Label form
+   display: block = di baris sendiri
+   margin-bottom: 8px
+   font-weight: 500
+   color: gelap
+*/
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: var(--font-normal);
+}
+
+/* 
+   input & textarea: Field form
+   width: 100% = selebar container
+   padding: 12px 16px
+   border: 2px solid abu-abu
+   border-radius: 8px
+   font-size: 1rem
+   transition: animasi border dan shadow
+*/
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: var(--font-normal);
+    transition: all var(--transition-fast);
+    resize: vertical;
+               /* textarea hanya bisa diubah tinggi */
+}
+
+/* 
+   Saat focus (klik): border berubah warna, shadow muncul
+   outline: none = hilangkan outline default browser
+*/
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Placeholder: teks hint di input */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Tombol submit di form */
+.contact-form .btn-primary {
+    width: 100%;
+    padding: 14px;
+    font-size: var(--font-medium);
+}
+
+/* ========== FOOTER ========== */
+
+/* 
+   .footer: Bagian bawah halaman
+   background: gelap
+   color: putih
+   padding: 2rem
+   text-align: center
+*/
+.footer {
+    background: var(--bg-dark);
+    color: var(--text-white);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.footer p {
+    font-size: var(--font-normal);
+    opacity: 0.8;
+}
+
+/* ========== BACK TO TOP BUTTON ========== */
+
+/* 
+   .back-to-top: Tombol kembali ke atas
+   position: fixed = tetap di posisi
+   bottom: 30px = 30px dari bawah
+   right: 30px = 30px dari kanan
+   width & height: 50px
+   background: gradasi ungu
+   color: putih
+   border-radius: 50% = lingkaran
+   font-size: 1.5rem
+   opacity: 0 = awalnya tersembunyi
+   visibility: hidden = tidak terlihat dan tidak bisa diklik
+   transition: animasi muncul
+   z-index: 999 = di atas elemen lain
+*/
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--text-white);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+/* 
+   .show: Class yang ditambahkan JS saat scroll ke bawah
+   opacity: 1 = terlihat
+   visibility: visible = bisa diklik
+*/
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+/* ========== KEYFRAME ANIMATIONS ========== */
+
+/* 
+   @keyframes: Mendefinisikan animasi
+   fadeInUp: Animasi muncul dari bawah + memudar
+   from: keadaan awal
+   to: keadaan akhir
+*/
+@keyframes fadeInUp {
+    from {
+        opacity: 0;                 /* Awalnya transparan */
+        transform: translateY(30px); /* Awalnya turun 30px */
+    }
+    to {
+        opacity: 1;                 /* Akhirnya terlihat */
+        transform: translateY(0);    /* Akhirnya di posisi normal */
+    }
+}
+
+/* 
+   blink: Animasi berkedip untuk kursor
+   0%, 100%: opacity 1 = terlihat
+   50%: opacity 0 = transparan
+*/
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* 
+   float: Animasi melayang untuk dekorasi
+   0%, 100%: posisi normal + scale normal
+   50%: naik 20px + membesar sedikit
+*/
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+/* Media queries: mengubah styling berdasarkan ukuran layar */
+
+/* 
+   Tablet: layar <= 1024px
+   Mengubah grid 4 kolom menjadi 2 kolom
+   Mengubah grid 3 kolom menjadi 2 kolom
+*/
+@media (max-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 
+   Mobile: layar <= 768px
+   Mengubah layout menjadi 1 kolom
+   Menampilkan tombol hamburger
+   Mengubah ukuran font hero
+*/
+@media (max-width: 768px) {
+    /* Navigasi mobile */
+    .nav-toggle {
+        display: block;             /* Tampilkan tombol hamburger */
+    }
+
+    /* 
+       .nav-menu: Menu di mobile
+       position: absolute = keluar dari flow normal
+       top: 70px = di bawah navbar
+       left: 0 = dari kiri
+       width: 100% = selebar layar
+       background: putih
+       flex-direction: column = tumpuk vertikal
+       padding: 20px
+       box-shadow: bayangan
+       transform: translateY(-150%) = awalnya tersembunyi di atas
+       transition: animasi slide
+    */
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        transform: translateY(-150%);
+        transition: transform var(--transition-normal);
+    }
+
+    /* 
+       .nav-menu.active: Class yang ditambahkan JS saat tombol diklik
+       transform: translateY(0) = slide ke bawah (terlihat)
+    */
+    .nav-menu.active {
+        transform: translateY(0);
+    }
+
+    .nav-link {
+        padding: 10px 0;
+        font-size: 1.1rem;
+    }
+
+    /* Hero mobile */
+    .hero-title {
+        font-size: var(--font-2xl);
+    }
+
+    .hero-subtitle {
+        font-size: var(--font-normal);
+    }
+
+    /* About mobile: 1 kolom */
+    .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-image {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    /* Skills mobile: 1 kolom */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Projects mobile: 1 kolom */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contact mobile: 1 kolom */
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Info grid mobile: 1 kolom */
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile kecil: layar <= 480px */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: var(--font-xl);
+    }
+
+    .section-title {
+        font-size: var(--font-xl);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+    }
+}
